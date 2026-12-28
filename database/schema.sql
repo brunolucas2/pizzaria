@@ -43,12 +43,9 @@ CREATE TABLE pedidos (
     comanda_id INT NOT NULL,
     garcom_id INT NOT NULL,
     data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status VARCHAR(30) DEFAULT 'aberto',
 
     FOREIGN KEY (comanda_id) REFERENCES comandas(id),
-    FOREIGN KEY (garcom_id) REFERENCES garcons(id),
-
-    CHECK (status IN ('aberto', 'em_preparo', 'pronto', 'entregue', 'cancelado'))
+    FOREIGN KEY (garcom_id) REFERENCES garcons(id)
 );
 
 -- Tabela de itens dos pedidos
