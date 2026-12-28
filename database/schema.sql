@@ -23,15 +23,28 @@ CREATE TABLE produtos (
     CHECK (preco >= 0)
 );
 
+-- Tabela de comandas
+CREATE TABLE comandas (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    mesa_id INT NOT NULL,
+    aberta_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    fechada_em TIMESTAMP,
+    status VARCHAR(20) DEFAULT 'aberta',
+
+    FOREIGN KEY (mesa_id) REFERENCES mesas(id),
+
+    CHECK (status IN ('aberta', 'fechada', 'cancelada'))
+);
+
 -- Tabela de pedidos
 CREATE TABLE pedidos (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    mesa_id INT NOT NULL,
+    comanda_id INT NOT NULL,
     garcom_id INT NOT NULL,
     data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     status VARCHAR(30) DEFAULT 'aberto',
 
-    FOREIGN KEY (mesa_id) REFERENCES mesas(id),
+    FOREIGN KEY (comanda_id) REFERENCES comandas(id),
     FOREIGN KEY (garcom_id) REFERENCES garcons(id),
 
     CHECK (status IN ('aberto', 'em_preparo', 'pronto', 'entregue', 'cancelado'))
