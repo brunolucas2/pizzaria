@@ -1,19 +1,20 @@
 -- Tabela de garçons
 CREATE TABLE garcons (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL
 );
 
 -- Tabela de mesas
 CREATE TABLE mesas (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     numero INT NOT NULL UNIQUE,
     quantidade_lugares INT NOT NULL
 );
 
 -- Tabela de produtos
 CREATE TABLE produtos (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     categoria VARCHAR(30) NOT NULL,
     preco NUMERIC(10,2) NOT NULL,
@@ -25,7 +26,7 @@ CREATE TABLE produtos (
 
 -- Tabela de comandas
 CREATE TABLE comandas (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     mesa_id INT NOT NULL,
     aberta_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     fechada_em TIMESTAMP,
@@ -38,7 +39,7 @@ CREATE TABLE comandas (
 
 -- Tabela de pedidos
 CREATE TABLE pedidos (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     comanda_id INT NOT NULL,
     garcom_id INT NOT NULL,
     data_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -52,7 +53,7 @@ CREATE TABLE pedidos (
 
 -- Tabela de itens dos pedidos
 CREATE TABLE itens_pedido (
-    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     pedido_id INT NOT NULL,
     produto_id INT NOT NULL,
     quantidade INT NOT NULL,
